@@ -1,0 +1,136 @@
+{
+  "format": "HL-local/interval-exclusion/1",
+  "status": "theoretical_F_only",
+  "Q": {
+    "id": "UD1",
+    "commit": "8e04ecad4610eb4c7ad68e810eabbf11d76f75f9",
+    "sha256_lf": {
+      "README.md": "5225f8ac6a26d36530a92d2700df993abae0953a973de8863be07d7d398c1325",
+      "check_q.py": "e21c2c7f6da789267d2beaa00bcfa7ca25f45a3effeb9f8049873aa29fb2525a",
+      "q.local.json": "9b8abeaed21d28f0cdef8cd3d224ebfbe5993b8d3bb6eb4325a7e6d5f586b921"
+    }
+  },
+  "F": {
+    "units": "Pa normalized by the signed trigger amplitude as in UD1",
+    "scope": "20 fixed programs x 4 registered stress levels. No physical trial.",
+    "thresholds": "Only after all gates, Y>H_hi_Pa excludes P, Y<L_lo_Pa excludes I. No rounding toward exclusion.",
+    "decision": "Use G_lo_Pa>0 for a certified gap. A missing certificate is not a collision.",
+    "files_sha256_lf": {
+      "certificates.csv": "5e73fd5736c3961e21d640c6d69c9088f960ca3d9e89489fd24b65306dd81350",
+      "forecast.csv": "28b9d213388c99691922658a2999fb334db2850d32e7e4a7e35c16eafef8d90e",
+      "README.md": "cb67e55307517c1a5df1ebb5b7f460db81301738c504626fecace3cb0bc7f143",
+      "certify.py": "94ae60a16d2af534a370332f1b8be33eb4d302e05760679be65ce3a81ecfdd5c",
+      "meter.py": "cdcb2fd777d8eb0b3d1b3f16361b700e145e5f71ad11a5176877f9c11be468fa",
+      "comparisons.py": "c94455ded1325a05d6bf806740b92c51112eccf754c06ea6e319cb0336395e7b",
+      "forecast.py": "ae20b316df6e657cab876cfeda769e32d751635c090430ac1254e5e02d811764",
+      "check_f.py": "09184893af5948df5a3dcfd8630bd05d15df6273f6ef1ab33f1644cfcdc942ba"
+    },
+    "proof": {
+      "exponential_shift": "6/5",
+      "exponent_scale": 400,
+      "positive_tail_from": 128,
+      "bernstein_x": "5t/(1-t)",
+      "PU1_old_C_1.44_i_Pa": "558010151233687/29296875000000"
+    },
+    "scenarios": [
+      {
+        "j": 0,
+        "r_Pa": "0.000000000",
+        "xi": "0.000000000",
+        "p_hi_Pa": "0.408201592",
+        "B_outer_Pa": [
+          "35.378370500",
+          "84.018669500"
+        ],
+        "separated_count": 9,
+        "best_by_G": [
+          "PU1"
+        ],
+        "best_return_by_G": [
+          "Z15-short"
+        ]
+      },
+      {
+        "j": 1,
+        "r_Pa": "0.850000000",
+        "xi": "0.001100000",
+        "p_hi_Pa": "4.729524734",
+        "B_outer_Pa": [
+          "31.289073494",
+          "88.107966506"
+        ],
+        "separated_count": 6,
+        "best_by_G": [
+          "PU1"
+        ],
+        "best_return_by_G": [
+          "Z15-short"
+        ]
+      },
+      {
+        "j": 2,
+        "r_Pa": "1.750000000",
+        "xi": "0.002200000",
+        "p_hi_Pa": "6.636632674",
+        "B_outer_Pa": [
+          "29.595231214",
+          "89.801808786"
+        ],
+        "separated_count": 0,
+        "best_by_G": [
+          "PU1"
+        ],
+        "best_return_by_G": [
+          "Z15-short"
+        ]
+      },
+      {
+        "j": 4,
+        "r_Pa": "3.700000000",
+        "xi": "0.004400000",
+        "p_hi_Pa": "9.450847876",
+        "B_outer_Pa": [
+          "27.199776488",
+          "92.197263512"
+        ],
+        "separated_count": 0,
+        "best_by_G": [
+          "PU1"
+        ],
+        "best_return_by_G": [
+          "Z15-short"
+        ]
+      }
+    ],
+    "analytic_controls_only": {
+      "full_read_gap_ceiling_Pa": "-20.047149183",
+      "uniform_to_45s_ceiling_Pa": "-1.743451896",
+      "uniform_45_to_60s_ceiling_Pa": "-1.470150001",
+      "boxes": 529,
+      "depth": 27,
+      "synthetic_Y_K_upper": {
+        "PU1_P": [
+          "-97/6",
+          "0.176215934"
+        ],
+        "PU1_I": [
+          "439/12",
+          "0.610875934"
+        ],
+        "Z15-100_P": [
+          "-97/3",
+          "0.088107967"
+        ],
+        "Z15-100_I": [
+          "-97/3",
+          "0.445138221"
+        ],
+        "PU1_I_toggling": [
+          "439/12",
+          "26.255815934"
+        ]
+      }
+    }
+  },
+  "E": null
+}

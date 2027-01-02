@@ -1,0 +1,614 @@
+{
+  "scope": "SYNTHETIC_DRY_EXPERIMENT_PREFLIGHT_ONLY",
+  "real_data_accessed": false,
+  "hafs_accessed": false,
+  "disclaimer": "纯合成干实验与精确有理证伪计算，零读取任何实测/HAFS资料，不修改也不绕过冻结 CLI 1.2；四态严格分离（INPUT_ERROR / FAIL_ACQUISITION_CHAIN / PENDING_PROOF / ACQUISITION_PREFLIGHT_PASS_CONDITIONAL）。",
+  "frozen_upstream_sha256_lf": {
+    "E": "bc7c6a6bdc22b0cfc2c28c0619aa032e1cd729937ef26f1d46c789b3a7fafe74",
+    "Q": "9b8abeaed21d28f0cdef8cd3d224ebfbe5993b8d3bb6eb4325a7e6d5f586b921",
+    "F": "306388c88f4af19715bdee377556b992afc429adebb74b56690d65200e6a7b6e",
+    "forecast": "28b9d213388c99691922658a2999fb334db2850d32e7e4a7e35c16eafef8d90e"
+  },
+  "cli_1_2_sha256_lf": {
+    "readout.py": "deafe413e4f2d7b54d645226521dd878a6bd6f09369bc0e0f1f311f5f04d88e1",
+    "ud1.py": "531a8b93bbf6b9995504d2556a7a436ae1e62ade5d30bc93c597f1f853c026cd",
+    "joint.py": "46ea54ecae682ab5c96a2c1a38d42b9244da1dfb71595fca698db242b498e47d"
+  },
+  "auditability_classification": {
+    "A_certifiable_by_empty_and_stimulus_blank": [
+      "slope_Pa_s <= 0.01 Pa/s",
+      "force_error_Pa <= 0.2 Pa (center) / front_mean_Pa <= 0.85 Pa (integral)",
+      "residual_inertia_Pa_s2 <= 0.1 Pa*s^2 (with mass-converted consistency check)",
+      "other_work_Pa <= 0.1 Pa (stimulus blank jump residual)",
+      "causal_exposure_kernel & position/force clock_s, width_s hardware timing certification"
+    ],
+    "B_falsifiable_by_same_trajectory_pre_crosslinked_control": [
+      "shared_gain in [0.97, 1.03] & position_error <= 0.0001 & (1+eps)*amp_rel <= position_error",
+      "same-trajectory CLI 1.2 readout.audit pass (exposes undeclared preload common-mode lag J1a & alignment/causality violations J1b)",
+      "unload corner slope L_f <= 5 Pa/s (center) or joint cell-mean b*sum_max_dD + cov <= 0.442 Pa (integral, J2)"
+    ],
+    "C_unprovable_by_any_841_840_digital_log_alone": [
+      "continuous_tube_speed_tv_between_0.25s_nodes (frozen xi=0.0011 > tube=0.001)",
+      "subcell_true_work_covariance (even with ideal whole-cell hardware integrator, W1/W2)",
+      "hidden_noncausal_firmware_filtering_across_cutoff",
+      "gelating_specimen_E0_001rads_endpoints_and_clamp_stiffening_slope"
+    ]
+  },
+  "residual_budget_after_ideal_integrator": {
+    "program": "PU1",
+    "j": 1,
+    "frozen_r_Pa": {
+      "exact": "17/20",
+      "floor_9": "0.850000000",
+      "ceil_9": "0.850000000"
+    },
+    "frozen_V_D": {
+      "exact": "13/25",
+      "floor_9": "0.520000000",
+      "ceil_9": "0.520000000"
+    },
+    "frozen_work_cov_cap_Pa": {
+      "exact": "221/500",
+      "floor_9": "0.442000000",
+      "ceil_9": "0.442000000"
+    },
+    "frozen_cli_xi_guard": {
+      "exact": "11/10000",
+      "floor_9": "0.001100000",
+      "ceil_9": "0.001100000"
+    },
+    "frozen_cli_sum_max_abs_dD_zero_dev": {
+      "exact": "1219/1000",
+      "floor_9": "1.219000000",
+      "ceil_9": "1.219000000"
+    },
+    "frozen_cli_inflation_over_VD_zero_dev": {
+      "exact": "1219/520",
+      "floor_9": "2.344230769",
+      "ceil_9": "2.344230770"
+    },
+    "frozen_cli_uniform_b_max_Pa": {
+      "exact": "442/1219",
+      "floor_9": "0.362592288",
+      "ceil_9": "0.362592289"
+    },
+    "irreducible_even_if_ideal_integrator_b0": {
+      "1_subcell_covariance_channel": "sum(h_c * f_i * g_i) <= 0.442 Pa — 硬件积分输出抹平格内波动，须有独立证据（如高速监测或物理带宽证书）核证 f_i, g_i",
+      "2_open_path_K_gate_locked_by_xi_00011": "K_obs <= 2 Pa — 即使编码器点误差=0，冻结 CLI 1.2 仍按 limits[xi]=0.0011 计算 qboxes",
+      "3_time_drift_work_Pa": {
+        "exact": "7287/20000",
+        "floor_9": "0.364350000",
+        "ceil_9": "0.364350000"
+      },
+      "4_front_window_residual_Pa": {
+        "exact": "8517/20000",
+        "floor_9": "0.425850000",
+        "ceil_9": "0.425850000"
+      },
+      "5_kinetic_and_front_inertia_Pa": {
+        "exact": "751/500000",
+        "floor_9": "0.001502000",
+        "ceil_9": "0.001502000"
+      },
+      "6_other_work_Pa": {
+        "exact": "1/10",
+        "floor_9": "0.100000000",
+        "ceil_9": "0.100000000"
+      },
+      "7_I_side_drift_and_momentum_Pa": {
+        "exact": "6547/9000",
+        "floor_9": "0.727444444",
+        "ceil_9": "0.727444445"
+      }
+    }
+  },
+  "dry_run_cases": {
+    "P0": {
+      "id": "P0_pass_control",
+      "role": "正对照（验证预检不虚设额外硬门槛；合成端点盒仅占位，不代表该 KV 在 0.01 rad/s 处的实谱）",
+      "model": {
+        "type": "pre_crosslinked_Kelvin_Voigt",
+        "k_Pa": "80",
+        "eta_Pa_s": "100",
+        "m_Pa_s2": "1/10"
+      },
+      "cli_status": "SYNTHETIC_ONLY",
+      "cli_decision_synthetic_only": "EXCLUDE_I",
+      "cli_reasons": [],
+      "K_Pa": {
+        "exact": "11013495813199860513442966125202789459/62500000000000000000000000000000000000",
+        "floor_9": "0.176215933",
+        "ceil_9": "0.176215934"
+      },
+      "covariance_Pa": {
+        "exact": "4420133431283/100000000000000000",
+        "floor_9": "0.000044201",
+        "ceil_9": "0.000044202"
+      },
+      "work_cap_Pa": {
+        "exact": "221/500",
+        "floor_9": "0.442000000",
+        "ceil_9": "0.442000000"
+      },
+      "true_work_Pa": {
+        "exact": "715447997/24300000",
+        "floor_9": "29.442304403",
+        "ceil_9": "29.442304404"
+      }
+    },
+    "J1": {
+      "id": "J1_clock_lag_and_causality_audit",
+      "role": "用 CLI 1.2 正确钟差定义、真实整格力积分与如实 RMS 分列：J1a(单项真合格但未入账共模滞后) vs J1b(单项对齐与因果已违例)",
+      "exact_critical_undeclared_lag_s": {
+        "exact": "13/5000",
+        "floor_9": "0.002600000",
+        "ceil_9": "0.002600000"
+      },
+      "J1a_truly_within_all_single_caps": {
+        "lag_decl_s": {
+          "exact": "1/200",
+          "floor_9": "0.005000000",
+          "ceil_9": "0.005000000"
+        },
+        "common_mode_lag_s": {
+          "exact": "7/2500",
+          "floor_9": "0.002800000",
+          "ceil_9": "0.002800000"
+        },
+        "dx_true_s": {
+          "exact": "7/2500",
+          "floor_9": "0.002800000",
+          "ceil_9": "0.002800000"
+        },
+        "causal_margin_s": {
+          "exact": "1/5000",
+          "floor_9": "0.000200000",
+          "ceil_9": "0.000200000"
+        },
+        "honest_b_660_Pa": {
+          "exact": "52276/3515625",
+          "floor_9": "0.014869617",
+          "ceil_9": "0.014869618"
+        },
+        "honest_b_ramp_Pa": {
+          "exact": "14/5625",
+          "floor_9": "0.002488888",
+          "ceil_9": "0.002488889"
+        },
+        "honest_f_ramp_Pa": {
+          "exact": "6415003/100000000",
+          "floor_9": "0.064150030",
+          "ceil_9": "0.064150030"
+        },
+        "node1_dev_from_ref": {
+          "exact": "-91/50000",
+          "floor_9": "-0.001820000",
+          "ceil_9": "-0.001820000"
+        },
+        "node661_dev_from_ref": {
+          "exact": "47/900000",
+          "floor_9": "0.000052222",
+          "ceil_9": "0.000052223"
+        },
+        "if_clock_undeclared_0": {
+          "cli_decision": "HOLD",
+          "cli_reasons": [
+            "path.empty_node[1]"
+          ]
+        },
+        "if_clock_honestly_declared_0028s": {
+          "cli_status": "SYNTHETIC_ONLY",
+          "cli_decision_synthetic_only": "EXCLUDE_I",
+          "cli_reasons": []
+        },
+        "undeclared_dt_0025s_below_crit": {
+          "cli_status": "SYNTHETIC_ONLY",
+          "cli_decision_synthetic_only": "EXCLUDE_I"
+        }
+      },
+      "J1b_single_item_alignment_and_causality_violation": {
+        "lag_decl_s": {
+          "exact": "1/500",
+          "floor_9": "0.002000000",
+          "ceil_9": "0.002000000"
+        },
+        "common_mode_lag_s": {
+          "exact": "7/2500",
+          "floor_9": "0.002800000",
+          "ceil_9": "0.002800000"
+        },
+        "dx_true_s": {
+          "exact": "29/5000",
+          "floor_9": "0.005800000",
+          "ceil_9": "0.005800000"
+        },
+        "causal_margin_s": {
+          "exact": "-7/2500",
+          "floor_9": "-0.002800000",
+          "ceil_9": "-0.002800000"
+        },
+        "single_item_violated": true,
+        "if_clock_honestly_declared_0028s": {
+          "cli_decision": "HOLD",
+          "cli_reasons": [
+            "CSV[0]: noncausal or misaligned position"
+          ]
+        },
+        "if_clock_concealed_as_0_fallback_catch": {
+          "cli_decision": "HOLD",
+          "cli_reasons": [
+            "path.exposure[1]"
+          ]
+        }
+      }
+    },
+    "J2": {
+      "id": "J2_integral_bias_plus_cov_joint_fail",
+      "role": "integral 法真正单项均过、联合超限反例（本轨迹 sum_max_abs_dD=1.217，放大 2.340x；零偏轨为 1.219 / 2.344x）",
+      "trajectory_sum_max_abs_dD": {
+        "exact": "1217/1000",
+        "floor_9": "1.217000000",
+        "ceil_9": "1.217000000"
+      },
+      "bias_only_pass": {
+        "cli_status": "SYNTHETIC_ONLY",
+        "work_mean_Pa": {
+          "exact": "3651/10000",
+          "floor_9": "0.365100000",
+          "ceil_9": "0.365100000"
+        },
+        "work_cap_Pa": {
+          "exact": "221/500",
+          "floor_9": "0.442000000",
+          "ceil_9": "0.442000000"
+        }
+      },
+      "covariance_only_pass": {
+        "cli_status": "SYNTHETIC_ONLY",
+        "covariance_Pa": {
+          "exact": "127/625",
+          "floor_9": "0.203200000",
+          "ceil_9": "0.203200000"
+        },
+        "work_cap_Pa": {
+          "exact": "221/500",
+          "floor_9": "0.442000000",
+          "ceil_9": "0.442000000"
+        }
+      },
+      "joint_fail": {
+        "cli_decision": "HOLD",
+        "cli_reasons": [
+          "integral.work_with_covariance"
+        ],
+        "work_mean_Pa": {
+          "exact": "3651/10000",
+          "floor_9": "0.365100000",
+          "ceil_9": "0.365100000"
+        },
+        "covariance_Pa": {
+          "exact": "127/625",
+          "floor_9": "0.203200000",
+          "ceil_9": "0.203200000"
+        },
+        "work_plus_covariance_Pa": {
+          "exact": "5683/10000",
+          "floor_9": "0.568300000",
+          "ceil_9": "0.568300000"
+        },
+        "work_cap_Pa": {
+          "exact": "221/500",
+          "floor_9": "0.442000000",
+          "ceil_9": "0.442000000"
+        }
+      }
+    },
+    "W1": {
+      "id": "W1_identical_readings_different_work_C1_KV",
+      "role": "被动 C1 Kelvin-Voigt 三路同读数异功对（含残余惯量 m=0.1；明确区分真申报合同内合法对 vs 假申报协方差负对照）",
+      "si_port_normalization": "unit-scaled shear (gap=1 m, area=1 m^2, at_trigger=1 m => gamma*=1, J_per_Pa=1 J/Pa, Pa_per_load=1 Pa/N)",
+      "endpoints_placeholder_only": true,
+      "perturbation_invariants": {
+        "cells_perturbed": "661..839 (179 cells)",
+        "c1_velocity_interval": "[-120, 90] s（含 [-10, 90] s 前窗与计功全段，预载拐角 10 ms 平滑）",
+        "max_tube_excursion_work_window_0_to_90s": {
+          "exact": "1/3600",
+          "floor_9": "0.000277777",
+          "ceil_9": "0.000277778"
+        },
+        "max_tube_excursion_full_210s": {
+          "exact": "1/2000",
+          "floor_9": "0.000500000",
+          "ceil_9": "0.000500000"
+        },
+        "peak_speed_all_per_s": {
+          "exact": "1/10",
+          "floor_9": "0.100000000",
+          "ceil_9": "0.100000000"
+        },
+        "extra_tv": "0 (严格单调卸载)",
+        "inertia_mean_and_work_shift": "0"
+      },
+      "subcases": {
+        "within_budget_eta_300": {
+          "eta_Pa_s": "300",
+          "endpoints_placeholder_only": true,
+          "simulated_kv_LB_at_001_rad_s_Pa": "3",
+          "admissible_under_honest_integral": true,
+          "admissible_under_center": false,
+          "max_force_slope_front_to_T_Pa_s": {
+            "exact": "3008/9",
+            "floor_9": "334.222222222",
+            "ceil_9": "334.222222223"
+          },
+          "naive_f0_is_false_certificate_negative_control": true,
+          "discrete_reading_diff_all_3_channels": "0 (经双轨真实分段多项式独立积分断言：841+840+840 全等)",
+          "true_work_nominal_Pa": {
+            "exact": "229483999/8100000",
+            "floor_9": "28.331357901",
+            "ceil_9": "28.331357902"
+          },
+          "true_work_dithered_Pa": {
+            "exact": "226619999/8100000",
+            "floor_9": "27.977777654",
+            "ceil_9": "27.977777655"
+          },
+          "hidden_work_diff_Pa": {
+            "exact": "-716/2025",
+            "floor_9": "-0.353580247",
+            "ceil_9": "-0.353580246"
+          },
+          "frozen_work_cov_cap_Pa": {
+            "exact": "221/500",
+            "floor_9": "0.442000000",
+            "ceil_9": "0.442000000"
+          },
+          "exceeds_frozen_budget": false,
+          "cell_661_839_exact_f_hi_Pa": {
+            "exact": "770839547/500000000",
+            "floor_9": "1.541679094",
+            "ceil_9": "1.541679094"
+          },
+          "cell_661_839_exact_g_hi_per_s": {
+            "exact": "5132003/1000000000",
+            "floor_9": "0.005132003",
+            "ceil_9": "0.005132003"
+          },
+          "cli_if_false_unmonitored_declaration": {
+            "certificate_validity": "FALSE_COVARIANCE_NEGATIVE_CONTROL / CONTRACT_VIOLATING",
+            "status": "SYNTHETIC_ONLY",
+            "decision_synthetic_only": "EXCLUDE_I",
+            "Y_Pa": {
+              "exact": "-70860451/3037500",
+              "floor_9": "-23.328543540",
+              "ceil_9": "-23.328543539"
+            }
+          },
+          "cli_if_honest_independent_evidence_declaration": {
+            "certificate_validity": "HONEST_CONTRACT_DECLARATION",
+            "status": "SYNTHETIC_ONLY",
+            "decision": "EXCLUDE_I",
+            "reasons": [],
+            "covariance_Pa": {
+              "exact": "5534044157120883/15625000000000000",
+              "floor_9": "0.354178826",
+              "ceil_9": "0.354178827"
+            }
+          }
+        },
+        "exceeds_budget_eta_500": {
+          "eta_Pa_s": "500",
+          "endpoints_placeholder_only": true,
+          "simulated_kv_LB_at_001_rad_s_Pa": "5",
+          "admissible_under_honest_integral": false,
+          "admissible_under_center": false,
+          "max_force_slope_front_to_T_Pa_s": {
+            "exact": "5008/9",
+            "floor_9": "556.444444444",
+            "ceil_9": "556.444444445"
+          },
+          "naive_f0_is_false_certificate_negative_control": true,
+          "discrete_reading_diff_all_3_channels": "0 (经双轨真实分段多项式独立积分断言：841+840+840 全等)",
+          "true_work_nominal_Pa": {
+            "exact": "661455997/24300000",
+            "floor_9": "27.220411399",
+            "ceil_9": "27.220411400"
+          },
+          "true_work_dithered_Pa": {
+            "exact": "215711999/8100000",
+            "floor_9": "26.631110987",
+            "ceil_9": "26.631110988"
+          },
+          "hidden_work_diff_Pa": {
+            "exact": "-716/1215",
+            "floor_9": "-0.589300412",
+            "ceil_9": "-0.589300411"
+          },
+          "frozen_work_cov_cap_Pa": {
+            "exact": "221/500",
+            "floor_9": "0.442000000",
+            "ceil_9": "0.442000000"
+          },
+          "exceeds_frozen_budget": true,
+          "cell_661_839_exact_f_hi_Pa": {
+            "exact": "2567248761/1000000000",
+            "floor_9": "2.567248761",
+            "ceil_9": "2.567248761"
+          },
+          "cell_661_839_exact_g_hi_per_s": {
+            "exact": "5132003/1000000000",
+            "floor_9": "0.005132003",
+            "ceil_9": "0.005132003"
+          },
+          "cli_if_false_unmonitored_declaration": {
+            "certificate_validity": "FALSE_COVARIANCE_NEGATIVE_CONTROL / CONTRACT_VIOLATING",
+            "status": "SYNTHETIC_ONLY",
+            "decision_synthetic_only": "EXCLUDE_I",
+            "Y_Pa": {
+              "exact": "-77609701/3037500",
+              "floor_9": "-25.550518848",
+              "ceil_9": "-25.550518847"
+            }
+          },
+          "cli_if_honest_independent_evidence_declaration": {
+            "certificate_validity": "HONEST_CONTRACT_DECLARATION",
+            "status": "HOLD",
+            "decision": "HOLD",
+            "reasons": [
+              "integral.work_with_covariance"
+            ],
+            "covariance_Pa": {
+              "exact": "2359149809958361957/4000000000000000000",
+              "floor_9": "0.589787452",
+              "ceil_9": "0.589787453"
+            }
+          }
+        }
+      }
+    },
+    "W2": {
+      "id": "W2_passive_c1_kv_dual_valid_pair",
+      "role": "真正被动、C1 绝对连续、三路精确同读数的 center + integral 双合法 Kelvin-Voigt 对（m=0 为保持 center 全局 L_f<=5 所必需）",
+      "passive_constitutive_claim": true,
+      "endpoints_placeholder_only": true,
+      "si_port_normalization": "unit-scaled shear (gap=1 m, area=1 m^2, at_trigger=1 m => gamma*=1, J_per_Pa=1 J/Pa, Pa_per_load=1 Pa/N)",
+      "model": {
+        "type": "passive_C1_Kelvin_Voigt",
+        "k_Pa": "80",
+        "eta_Pa_s": "7",
+        "m_Pa_s2": "0",
+        "simulated_kv_LB_at_001_rad_s_Pa": "7/100",
+        "corner_tau_s": "1/50",
+        "half_lobe_s": "1/40",
+        "v_p_per_s": "1/90"
+      },
+      "admissible_under_honest_center": true,
+      "admissible_under_honest_integral": true,
+      "discrete_reading_diff_all_3_channels": "0 (经双轨真实分段多项式独立积分断言：841+840+840 全等)",
+      "max_slope_nominal_front_to_T_Pa_s": {
+        "exact": "43/9",
+        "floor_9": "4.777777777",
+        "ceil_9": "4.777777778"
+      },
+      "max_slope_dithered_front_to_T_Pa_s": {
+        "exact": "44/9",
+        "floor_9": "4.888888888",
+        "ceil_9": "4.888888889"
+      },
+      "max_tube_excursion_work_window_0_to_90s": {
+        "exact": "7/18000",
+        "floor_9": "0.000388888",
+        "ceil_9": "0.000388889"
+      },
+      "max_tube_excursion_full_210s": {
+        "exact": "1/2000",
+        "floor_9": "0.000500000",
+        "ceil_9": "0.000500000"
+      },
+      "true_work_nominal_Pa": {
+        "exact": "181986817/6075000",
+        "floor_9": "29.956677695",
+        "ceil_9": "29.956677696"
+      },
+      "true_work_dithered_Pa": {
+        "exact": "60641389/2025000",
+        "floor_9": "29.946364938",
+        "ceil_9": "29.946364939"
+      },
+      "pair_true_work_diff_Pa": {
+        "exact": "-1253/121500",
+        "floor_9": "-0.010312758",
+        "ceil_9": "-0.010312757"
+      },
+      "cell_660_exact_f_g": {
+        "f_hi_Pa": {
+          "exact": "4350741/62500000",
+          "floor_9": "0.069611856",
+          "ceil_9": "0.069611856"
+        },
+        "g_hi_per_s": {
+          "exact": "879581/500000000",
+          "floor_9": "0.001759162",
+          "ceil_9": "0.001759162"
+        }
+      },
+      "cell_661_839_dithered_exact_f_g": {
+        "f_hi_Pa": {
+          "exact": "83108339/1000000000",
+          "floor_9": "0.083108339",
+          "ceil_9": "0.083108339"
+        },
+        "g_hi_per_s": {
+          "exact": "2868877/500000000",
+          "floor_9": "0.005737754",
+          "ceil_9": "0.005737754"
+        }
+      },
+      "cli_runs": {
+        "nominal": {
+          "center_status": "SYNTHETIC_ONLY",
+          "center_decision_synthetic_only": "EXCLUDE_I",
+          "center_Y_Pa": {
+            "exact": "-9031/450",
+            "floor_9": "-20.068888889",
+            "ceil_9": "-20.068888888"
+          },
+          "integral_status": "SYNTHETIC_ONLY",
+          "integral_decision_synthetic_only": "EXCLUDE_I",
+          "integral_Y_Pa": {
+            "exact": "-121918403/6075000",
+            "floor_9": "-20.068872922",
+            "ceil_9": "-20.068872921"
+          },
+          "integral_covariance_Pa": {
+            "exact": "3826829119521/125000000000000000",
+            "floor_9": "0.000030614",
+            "ceil_9": "0.000030615"
+          }
+        },
+        "dithered": {
+          "center_status": "SYNTHETIC_ONLY",
+          "center_decision_synthetic_only": "EXCLUDE_I",
+          "center_Y_Pa": {
+            "exact": "-9031/450",
+            "floor_9": "-20.068888889",
+            "ceil_9": "-20.068888888"
+          },
+          "integral_status": "SYNTHETIC_ONLY",
+          "integral_decision_synthetic_only": "EXCLUDE_I",
+          "integral_Y_Pa": {
+            "exact": "-121918403/6075000",
+            "floor_9": "-20.068872922",
+            "ceil_9": "-20.068872921"
+          },
+          "integral_covariance_Pa": {
+            "exact": "42739770071401573/2000000000000000000",
+            "floor_9": "0.021369885",
+            "ceil_9": "0.021369886"
+          }
+        }
+      }
+    },
+    "F1": {
+      "id": "F1_four_state_preflight_regression",
+      "four_statuses_verified": [
+        "INPUT_ERROR",
+        "FAIL_ACQUISITION_CHAIN",
+        "PENDING_PROOF",
+        "ACQUISITION_PREFLIGHT_PASS_CONDITIONAL"
+      ],
+      "blank_template_status": "PENDING_PROOF",
+      "blank_pending_count": 32,
+      "ce15_boundary_integral_status": "ACQUISITION_PREFLIGHT_PASS_CONDITIONAL",
+      "ce15_boundary_center_status": "ACQUISITION_PREFLIGHT_PASS_CONDITIONAL",
+      "ce13_unmasked_violation_status": "FAIL_ACQUISITION_CHAIN",
+      "ce13_unmasked_failed_count": 9,
+      "ce12_no_false_pass_support": true,
+      "nb1_p1_unit_error_status": "FAIL_ACQUISITION_CHAIN",
+      "nb1_p2_alignment_conflict_status": "FAIL_ACQUISITION_CHAIN",
+      "r1_p3_method_null_dirty_status": "INPUT_ERROR",
+      "r1_p3_method_null_overbound_status": "FAIL_ACQUISITION_CHAIN",
+      "ce1_to_ce16_and_nb1_r1_all_passed": true
+    }
+  }
+}

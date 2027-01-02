@@ -1,0 +1,58 @@
+{
+  "format": "HL-local/interval-exclusion/1",
+  "status": "independent_theory_E_only",
+  "id": "UD1",
+  "Q": {
+    "commit": "8e04ecad4610eb4c7ad68e810eabbf11d76f75f9",
+    "sha256_lf": "9b8abeaed21d28f0cdef8cd3d224ebfbe5993b8d3bb6eb4325a7e6d5f586b921"
+  },
+  "F": {
+    "commit": "0d7b9becc99d10b4f0eb74a0e8cc7a6df7629008",
+    "sha256_lf": "306388c88f4af19715bdee377556b992afc429adebb74b56690d65200e6a7b6e"
+  },
+  "E": {
+    "decision": "conditional_pass",
+    "physical_trial": false,
+    "empirical_score": null,
+    "exposure": "Published theory Q and F, PU1 and prior PU1 review only. Analytic checks with synthetic signals.",
+    "registered_rows_verified": 80,
+    "j": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "strict_counts": [
+      9,
+      6,
+      0,
+      0
+    ],
+    "primary": {
+      "program": "PU1",
+      "j": 1,
+      "K_max_inclusive_Pa": "2",
+      "exclude_P_above_Pa": "10.718483231",
+      "exclude_I_below_Pa": "17.486134547",
+      "G_floor_Pa": "6.767651317",
+      "I_work_minus_stored_floor_Pa": "5.942972459"
+    },
+    "gate_warning": "Do not impose the P supply hypothesis as a common eligibility requirement. Missing evidence or a failed gate stops adjudication.",
+    "post_hoc_only": [
+      "One fixed full-read counterpair for a family of controls, limited to the two summaries and pass bit",
+      "13 s wait, 47 s half ramp",
+      "14 s wait, 40 s half ramp, 6 s return",
+      "Stricter k=0.45 example at j=2 for the 13 s wait"
+    ],
+    "files_sha256_lf": {
+      "README.md": "0f289ba92f4e1b95e64f40cfc37953509a90109553f184812dc901b20180759d",
+      "proof.md": "7fada6991c345636a1111d38a20248a2675f22148c819febe4eda17b4193cc7a",
+      "collision.md": "c117184ef153e3fa4dca8600d4f90894c3666a1dd16218837b94aba9eb876fde",
+      "envelope.py": "79db959ed6fc2c0998d78d6627f9df80a78197a4622992faa41eae8bca967f1e",
+      "limits.py": "d0209258454b082f8b306c67167f9ff3209aa8d75fef4e9a9f654582791745d1",
+      "design.py": "8e0e2efe2ba162b105bf1502be2840cf2c8d860a810fa723b9379bf0a4baac36",
+      "check.py": "73884181cf2ac185c7a1f73b6aad55c28bae7ff48e39440d307bd697aa153f2d",
+      "vectors.py": "3781f6ae0daba26f93add1cae66107dc9b4993066400da2c0f5ea0c10e503d4f"
+    }
+  }
+}
